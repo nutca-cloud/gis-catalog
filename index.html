@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIS Systems Catalog</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <h1 id="title">GIS Systems Catalog</h1>
+        <p class="meta" id="meta"></p>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search by name, developer, features…" data-i18n-placeholder="searchPh" autocomplete="off">
+      </label>
+      <div class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" lang="ru" title="Русский" aria-pressed="false">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="filters" id="filters">
+      <div class="filters-head">
+        <h2 data-i18n="filters">Filters</h2>
+        <button class="link-btn" id="reset" type="button" data-i18n="reset">Reset</button>
+      </div>
+
+      <section class="fgroup">
+        <h3 data-i18n="gOrigin">Country of origin</h3>
+        <div class="ms" id="f-origin"></div>
+      </section>
+
+      <section class="fgroup">
+        <h3 data-i18n="gDomain">Area of expertise</h3>
+        <div class="ms" id="f-domain"></div>
+      </section>
+
+      <section class="fgroup">
+        <h3 data-i18n="gCoverage">Coverage</h3>
+        <p class="hint" data-i18n="gRegion">Region</p>
+        <div class="ms" id="f-region"></div>
+        <label class="check"><input type="checkbox" id="f-global" checked> <span data-i18n="includeGlobal">include “Worldwide” services</span></label>
+        <p class="hint" data-i18n="gCountries">Countries covered</p>
+        <div class="ms" id="f-coverage"></div>
+      </section>
+
+      <section class="fgroup">
+        <h3>API</h3>
+        <div class="ms" id="f-api"></div>
+      </section>
+
+      <section class="fgroup">
+        <h3 data-i18n="gType">System type</h3>
+        <div class="ms" id="f-type"></div>
+      </section>
+    </aside>
+
+    <main class="content">
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab active" data-view="cards" type="button" data-i18n="tabCards">Cards</button>
+          <button role="tab" class="tab" data-view="map" type="button" data-i18n="tabMap">Map</button>
+        </div>
+        <span class="count" id="count"></span>
+        <button class="filters-toggle" id="filters-toggle" type="button" data-i18n="filters">Filters</button>
+        <label class="sort" id="sort-wrap"><span data-i18n="sort">Sort</span>
+          <select id="sort">
+            <option value="Страна выпуска" selected data-i18n="sortOrigin">by country of origin</option>
+            <option value="Название" data-i18n="sortName">by name</option>
+            <option value="Тип системы" data-i18n="sortType">by system type</option>
+          </select>
+        </label>
+      </div>
+
+      <section id="view-cards" class="view">
+        <div class="cards" id="cards"></div>
+        <p class="empty" id="empty" hidden data-i18n="empty">Nothing found. Try changing the filters.</p>
+      </section>
+
+      <section id="view-map" class="view" hidden>
+        <div class="map-layout">
+          <div id="map"></div>
+          <div class="map-panel" id="map-panel">
+            <p class="muted" data-i18n="mapHint">The darker the country, the more services originate from it (with the current filters). Click a country to see the list.</p>
+          </div>
+        </div>
+        <p class="map-note" id="map-note"></p>
+      </section>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close" data-i18n-label="close">×</button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <script src="assets/vendor/d3/d3.min.js"></script>
+  <script src="assets/vendor/topojson/topojson-client.min.js"></script>
+  <script src="assets/map/world-50m.js"></script>
+  <script src="assets/countries.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="data/en.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
